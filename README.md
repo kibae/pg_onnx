@@ -69,11 +69,19 @@ graph LR
 | Platform      | Ubuntu                                                                                                                                                        | MacOS                                                                                                                                                       |
 |---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | PostgreSQL 13 | ![Ubuntu PG13](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql13.json) | Not tested (Homebrew no longer provides PG13)                                                                                                               |
-| PostgreSQL 14 | ![Ubuntu PG14](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql14.json) | ![MacOS PG14](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-macos-pgsql14.json) |
+| PostgreSQL 14 | ![Ubuntu PG14](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql14.json) | Not tested (Homebrew no longer provides PG14)                                                                                                               |
 | PostgreSQL 15 | ![Ubuntu PG15](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql15.json) | ![MacOS PG15](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-macos-pgsql15.json) |
 | PostgreSQL 16 | ![Ubuntu PG16](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql16.json) | ![MacOS PG16](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-macos-pgsql16.json) |
 | PostgreSQL 17 | ![Ubuntu PG17](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql17.json) | ![MacOS PG17](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-macos-pgsql17.json) |
 | PostgreSQL 18 | ![Ubuntu PG18](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql18.json) | ![MacOS PG18](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-macos-pgsql18.json) |
+| PostgreSQL 19 | ![Ubuntu PG19](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-ubuntu-pgsql19.json) | ![MacOS PG19](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/kibae/a6e5351fdbced3d780f4f153e99de723/raw/pg_onnx-macos-pgsql19.json) |
+
+- macOS builds install PostgreSQL from [Homebrew](https://formulae.brew.sh/), which no longer provides the
+  PostgreSQL 13 and 14 formulae (`postgresql@13` disabled on 2026-03-01, `postgresql@14` disabled on 2026-11-30), so
+  those versions are not tested on macOS. Both have also reached upstream end-of-life (PG13 on 2025-11-13, PG14 on
+  2026-11-12) according to the [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/).
+- Ubuntu builds install PostgreSQL from the [PGDG apt repository](https://apt.postgresql.org/), which still provides
+  13 through 19.
 
 ----
 
@@ -130,7 +138,8 @@ sudo apt install cuda-toolkit-13 libcudnn9-dev-cuda-13
 #### Mac OS
 
 ```shell
-brew install cmake boost postgresql
+brew install cmake boost postgresql@19
+export PATH="$(brew --prefix postgresql@19)/bin:$PATH"
 ```
 
 ----

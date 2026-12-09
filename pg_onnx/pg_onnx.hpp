@@ -5,6 +5,14 @@
 #ifndef PG_ONNX_PG_ONNX_HPP
 #define PG_ONNX_PG_ONNX_HPP
 
+// Load C++ headers before PostgreSQL defines its formatting and gettext macros.
+#include "onnxruntime_server.hpp"
+#include <iostream>
+#include <list>
+#include <map>
+#include <sstream>
+#include <vector>
+
 extern "C" {
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,6 +31,7 @@ extern "C" {
 #include <libpq/pqformat.h>
 #include <miscadmin.h>
 #include <postmaster/bgworker.h>
+#include <storage/fd.h>
 #include <storage/ipc.h>
 #include <storage/latch.h>
 #include <storage/proc.h>
@@ -37,15 +46,6 @@ extern "C" {
 #include <utils/wait_event.h>
 #endif
 }
-
-// conflict Float16Impl::abs and Abs in postgres/server/c.h
-#undef Abs
-#include "onnxruntime_server.hpp"
-#include <iostream>
-#include <list>
-#include <map>
-#include <sstream>
-#include <vector>
 
 #define CONFIG_MAX_LENGTH 512
 

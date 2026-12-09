@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         build_type: [ Debug ]
-        pgsql_version: [ 14, 15, 16, 17, 18 ]
+        pgsql_version: [ 15, 16, 17, 18, 19 ]
 
     steps:
       - uses: actions/checkout@v4
@@ -61,7 +61,7 @@ jobs:
 
       - name: Test
         working-directory: ${{ steps.strings.outputs.build-output-dir }}
-        run: ctest --extra-verbose --build-config ${{ matrix.build_type }}
+        run: ctest --no-tests=error --extra-verbose --build-config ${{ matrix.build_type }}
 
       - name: Upload artifact
         if: failure()
