@@ -138,7 +138,8 @@ sudo apt install cuda-toolkit-13 libcudnn9-dev-cuda-13
 #### Mac OS
 
 ```shell
-brew install cmake boost postgresql
+brew install cmake boost postgresql@19
+export PATH="$(brew --prefix postgresql@19)/bin:$PATH"
 ```
 
 ----

@@ -138,7 +138,6 @@ void worker_main(Datum main_arg) {
 	state->proc = MyProc;
 
 	pqsignal(SIGTERM, worker_sigterm);
-	pqsignal(SIGPIPE, SIG_IGN);
 
 	BackgroundWorkerUnblockSignals();
 
